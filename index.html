@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/all.css">
+    <link rel="stylesheet" href="./css/style.css">    
+    <title>shop</title>
+  <style>
+    .navbar { z-index: 1000; }
+    .home { padding-top: 100px; }
+    .cart { position: relative; }
+    .cart_product{
+      display: none; position: absolute; right: 0; top: 36px;
+      background: #fff; border: 1px solid #ddd; border-radius: 8px;
+      width: 220px; padding: 10px; box-shadow: 0 8px 20px rgba(0,0,0,.12);
+    }
+    .cart_product p { margin: 0 0 6px; }
+    .fav { margin-left: 8px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg bg-light fixed-top" >
+  <div class=" d-flex justify-content-between align-items-center">
+    <!-- Logo -->
+    <img src="./photo/VideoCapture_٢٠٢٥٠٨٢٥-١٢٢٨٥٨.jpg" alt="logo" style="width:100px;"/>
+<!-- Login/Register buttons -->
+<div id="auth_buttons" style="margin-left: 1100px; "  >
+  <a class="btn btn2 "  id="login_btn" href="login.html">Login</a>
+  <a class="btn btn1"  id="register_btn" href="register.html">Register</a>
+</div>
+
+<!-- User Info -->
+<ul id="user_info" class="navbar-nav ml-auto" style="display: none; text-decoration: none; ">
+  <!-- welcome user -->
+  <li class="nav-item "style="margin-left: 1100px; ">
+    Welcome, <span id="user" style="font-weight: bold; color: #333;"></span>
+  </li>
+  <!-- cart -->
+  <li class="cart nav-item">
+    <i class="fa fa-shopping-cart sh-cart" style="color: rgb(248,146,23); font-size: 25px; cursor: pointer;"></i>
+    <span class="badge" id="cart_count">0</span>
+    <div class="cart_product">
+      <div class="name"></div>
+      <div class="contact" style="display: none;">
+      </div>
+      <a href="favorites.html"
+         style="display:block;width:150px;color:black;margin:4px 0;padding:0;text-align:center;text-decoration:none;">
+         View all products
+      </a>
+    </div>
+  </li>
+  <!-- logout -->
+  <li class="nav-item">
+    <a href="#" class="btn btn-sm btn-outline-dark" id="logout_btn">Logout</a>
+  </li>
+</ul>
+  </div>
+</nav>
+<form class="search container d-flex justify-content-center align-items-center ">
+  <select class="form-control mx-2"id="searchType" style="max-width: 220px;">
+    <option value="">Search by Product Name</option>
+    <option value="">Search by Category</option>
+  </select>
+  <input class="form-control mx-2"id="searchInput" type="search" placeholder="Search" aria-label="Search" style="max-width: 400px;">
+  <button class="btn btn-secondary mx-2" type="submit"id="searchBtn">Search</button>
+</form>
+<section class="home">
+ <div class="products">
+
+  <div class="product-box">
+    <img class="product-img" src="./photo/VideoCapture_٢٠٢٥٠٨٢٥-١٣٤٢٣٢.jpg"Price="$400"  alt="Golden Watch">
+    <div class="product-info">
+      <h4>Golden Watch</h4>
+      <p>Price: $400</p>
+      <p>Category: Watches</p>
+    </div>
+    <div class="product-actions">
+      <button class="btn-buy">Add to Cart</button>
+      <span class="fav-icon">♡</span>
+    </div>
+  </div>
+
+  <div class="product-box">
+    <img class="product-img" src="./photo/VideoCapture_٢٠٢٥٠٨٢٥-١٣٤٢٣٨.jpg"Price="$150" alt="Silver necklace">
+    <div class="product-info">
+      <h4>Silver necklace</h4>
+      <p>Price: $150</p>
+      <p>Category: Necklace</p>
+    </div>
+    <div class="product-actions">
+      <button class="btn-buy">Add to Cart</button>
+      <span class="fav-icon">♡</span>
+    </div>
+  </div>
+
+  <div class="product-box">
+    <img class="product-img" src="./photo/VideoCapture_٢٠٢٥٠٨٢٥-١٣٤٢٤٤.jpg"Price="$200" alt="Golden Earrings">
+    <div class="product-info">
+      <h4>Golden Earrings</h4>
+      <p>Price: $200</p>
+      <p>Category: Earrings</p>
+    </div>
+    <div class="product-actions">
+      <button class="btn-buy">Add to Cart</button>
+      <span class="fav-icon">♡</span>
+    </div>
+  </div>
+
+  <div class="product-box">
+    <img class="product-img" src="./photo/VideoCapture_٢٠٢٥٠٨٢٥-١٣٤٢٥٣.jpg"Price="$350" alt="Black Watch">
+    <div class="product-info">
+      <h4>Black Watch</h4>
+      <p>Price: $350</p>
+      <p>Category: Watches</p>
+    </div>
+    <div class="product-actions">
+      <button class="btn-buy">Add to Cart</button>
+      <span class="fav-icon">♡</span>
+    </div>
+  </div>
+
+  <div class="product-box">
+    <img class="product-img" src="./photo/VideoCapture_٢٠٢٥٠٨٢٥-١٣٤٣١٠.jpg" Price="$580" alt="Silver Set Rings">
+    <div class="product-info">
+      <h4>Silver Set Rings</h4>
+      <p>Price: $580</p>
+      <p>Category: Rings</p>
+    </div>
+    <div class="product-actions">
+      <button class="btn-buy">Add to Cart</button>
+      <span class="fav-icon">♡</span>
+    </div>
+  </div>
+
+  <div class="product-box">
+    <img class="product-img" src="./photo/VideoCapture_٢٠٢٥٠٨٢٥-١٣٤٣٣٥.jpg"Price="$150" alt="Silver necklace">
+    <div class="product-info">
+      <h4>Silver necklace</h4>
+      <p>Price: $150</p>
+      <p>Category: Necklace</p>
+    </div>
+    <div class="product-actions">
+      <button class="btn-buy">Add to Cart</button>
+      <span class="fav-icon">♡</span>
+    </div>
+  </div>
+
+  <div class="product-box">
+    <img class="product-img" src="./photo/VideoCapture_٢٠٢٥٠٨٢٥-١٣٤٥٤٢.jpg"Price="$100" alt="Black bracelet">
+    <div class="product-info">
+      <h4>Black bracelet</h4>
+      <p>Price: $100</p>
+      <p>Category: Bracelet</p>
+    </div>
+    <div class="product-actions">
+      <button class="btn-buy">Add to Cart</button>
+      <span class="fav-icon">♡</span>
+    </div>
+  </div>
+
+  <div class="product-box">
+    <img class="product-img" src="./photo/VideoCapture_٢٠٢٥٠٨٢٥-١٣٤٥٥٢.jpg"Price="$500" alt="Set necklace">
+    <div class="product-info">
+      <h4>Set necklace</h4>
+      <p>Price: $500</p>
+      <p>Category: Necklace</p>
+    </div>
+    <div class="product-actions">
+      <button class="btn-buy">Add to Cart</button>
+      <span class="fav-icon">♡</span>
+    </div>
+  </div>
+
+  <div class="product-box">
+    <img class="product-img" src="./photo/VideoCapture_٢٠٢٥٠٨٢٥-١٣٤٥٥٨.jpg"Price="$300" alt="Golden Set bracelet">
+    <div class="product-info">
+      <h4>Golden Set bracelet</h4>
+      <p>Price: $300</p>
+      <p>Category: Bracelet</p>
+    </div>
+    <div class="product-actions">
+      <button class="btn-buy">Add to Cart</button>
+      <span class="fav-icon">♡</span>
+    </div>
+  </div>
+
+</div>
+</section>
+<section class="home container mt-5">
+  <div class="products"></div>
+</section>
+<section class="home">
+ <div class="products" id="productsDiv"></div>
+</section>
+
+
+<script>
+let products = [
+  {id:1, title:"Golden Watch", Category:"Watches", price:"$400", imageUrl:"./photo/VideoCapture_٢٠٢٥٠٨٢٥-١٣٤٢٣٢.jpg"},
+  {id:2, title:"Silver necklace", Category:"Necklace", price:"$150", imageUrl:"./photo/VideoCapture_٢٠٢٥٠٨٢٥-١٣٤٢٣٨.jpg"},
+  {id:3, title:"Golden Earrings", Category:"Earrings", price:"$200", imageUrl:"./photo/VideoCapture_٢٠٢٥٠٨٢٥-١٣٤٢٤٤.jpg"},
+  {id:4, title:"Black Watch", Category:"Watches", price:"$350", imageUrl:"./photo/VideoCapture_٢٠٢٥٠٨٢٥-١٣٤٢٥٣.jpg"},
+  {id:5, title:"Silver Set Rings", Category:"Rings", price:"$580", imageUrl:"./photo/VideoCapture_٢٠٢٥٠٨٢٥-١٣٤٣١٠.jpg"},
+  {id:6, title:"Silver necklace", Category:"Necklace", price:"$150", imageUrl:"./photo/VideoCapture_٢٠٢٥٠٨٢٥-١٣٤٣٣٥.jpg"},
+  {id:7, title:"Black bracelet", Category:"Bracelet", price:"$100", imageUrl:"./photo/VideoCapture_٢٠٢٥٠٨٢٥-١٣٤٥٤٢.jpg"},
+  {id:8, title:"Set necklace", Category:"Necklace", price:"$500", imageUrl:"./photo/VideoCapture_٢٠٢٥٠٨٢٥-١٣٤٥٥٢.jpg"},
+  {id:9, title:"Golden Set bracelet", Category:"Bracelet", price:"$300", imageUrl:"./photo/VideoCapture_٢٠٢٥٠٨٢٥-١٣٤٥٥٨.jpg"},
+];
+
+// تحميل الكارت من localStorage أو يبدأ فاضي
+let cart = JSON.parse(localStorage.getItem("cart") || "[]");  
+let favorites = JSON.parse(localStorage.getItem("favorites") || "[]");
+
+let productsDiv = document.querySelector(".products");
+let cartDiv = document.querySelector(".cart_product .name");
+let cartCount = document.getElementById("cart_count");
+let cartBox = document.querySelector(".cart_product");
+
+// رسم المنتجات
+function drawItems(items = products){
+  productsDiv.innerHTML = "";
+  items.forEach(p => {
+    let inCart = cart.find(item => item.id === p.id);
+    let isFav = favorites.some(f => f.id === p.id);
+
+    productsDiv.innerHTML += `
+      <div class="product-box col-md-4">
+        <img class="product-img" src="${p.imageUrl}" alt="${p.title}">
+        <div class="product-info">
+          <h4>${p.title}</h4>
+          <p>Category: ${p.Category}</p>
+          <p>Price: ${p.price}</p>
+        </div>
+        <div class="product-actions">
+          <button class="btn-buy" onclick="toggleCart(${p.id})">
+            ${inCart ? "Remove from Cart" : "Add to Cart"}
+          </button>
+          <span style="font-size:20px;cursor:pointer;color:${isFav?"red":"black"}"
+                onclick="toggleFavorite(${p.id})">
+            ${isFav ? "♥" : "♡"}
+          </span>
+        </div>
+      </div>
+    `;
+  });
+}
+
+// toggle add/remove cart
+function toggleCart(id){
+  let index = cart.findIndex(item => item.id === id);
+  if(index === -1){
+    let product = products.find(p => p.id === id);
+    cart.push({
+      id: product.id,
+      title: product.title,
+      Category: product.Category,
+      price: product.price,
+      imageUrl: product.imageUrl,
+      quantity: 1
+    });
+  } else {
+    cart.splice(index, 1);
+  }
+  saveCart();
+  renderCart();
+  drawItems();
+}
+
+// رسم العربة
+function renderCart(){
+  cartDiv.innerHTML = "";
+  let totalCount = 0;
+  cart.forEach(item => {
+    let product = products.find(p => p.id === item.id);
+    totalCount += item.quantity;
+    let div = document.createElement("div");
+    div.innerHTML = `
+      <p>${product.title}</p>
+      <button class="plus btn btn-sm btn-success">+</button>
+      <span class="number">${item.quantity}</span>
+      <button class="minus btn btn-sm btn-danger">-</button>
+    `;
+    cartDiv.appendChild(div);
+
+    div.querySelector(".plus").onclick = () => {
+      item.quantity += 1;
+      saveCart();
+      renderCart();
+    };
+    div.querySelector(".minus").onclick = () => {
+      item.quantity -= 1;
+      if(item.quantity <= 0){
+        cart = cart.filter(p => p.id !== item.id);
+      }
+      saveCart();
+      renderCart();
+      drawItems();
+    };
+  });
+  cartCount.textContent = totalCount;
+}
+
+// حفظ الكارت في localStorage
+function saveCart(){
+  localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+// المفضلة
+function toggleFavorite(id){
+  let index = favorites.findIndex(f => f.id === id);
+  if(index === -1){
+    let product = products.find(p => p.id === id);
+    favorites.push(product);
+  } else {
+    favorites.splice(index, 1);
+  }
+  localStorage.setItem("favorites", JSON.stringify(favorites));
+  drawItems();
+}
+
+// فتح / إغلاق العربة
+document.querySelector(".cart").addEventListener("click", () => {
+  cartBox.style.display = (cartBox.style.display === "block") ? "none" : "block";
+});
+
+// البحث
+document.querySelector('.search').addEventListener('submit', function(e){
+  e.preventDefault();
+  let query = this.querySelector('input[type="search"]').value.toLowerCase();
+  let filtered = products.filter(p => p.title.toLowerCase().includes(query) || p.Category.toLowerCase().includes(query));
+  drawItems(filtered);
+});
+
+// أول ما الصفحة تفتح: يرسم المنتجات والعربة
+drawItems();
+renderCart();
+</script>
+
+
+
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/auth.js"></script>
+
+</body>
+</html>
